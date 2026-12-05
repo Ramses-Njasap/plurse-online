@@ -1,3 +1,5 @@
+// app/components/Navbar.tsx
+
 import { isAuthenticated } from "@/app/utils/auth";
 import NavbarClient from "./NavbarClient";
 
