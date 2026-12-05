@@ -1,7 +1,9 @@
+// src/components/about/Today.tsx
 // AboutToday.tsx — Zone 4
 // Where Plurse is today — honest, no fabricated stats
 
 import { TODAY, VALUES } from "@/data/about/data";
+import { TODAY_COPY } from "@/data/about/vision";
 
 const NAVBAR_H = 68;
 const SECTION_MIN_H = `calc(100vh - ${NAVBAR_H}px)`;
@@ -23,7 +25,7 @@ const Today = () => {
                         className="text-[11px] font-bold tracking-[0.2em] uppercase mb-5"
                         style={{ color: "var(--brand)" }}
                     >
-                        Where we are today
+                        {TODAY_COPY.eyebrow}
                     </p>
 
                     <h2
@@ -34,12 +36,16 @@ const Today = () => {
                             fontFamily: "var(--font-geist-sans)",
                         }}
                     >
-                        {TODAY.headline}
+                        {TODAY_COPY.headline}
                     </h2>
 
-                    <p className="text-[15px] leading-[1.8] mb-8" style={{ color: "var(--text-muted)" }}>
-                        {TODAY.body}
-                    </p>
+                    <div className="flex flex-col gap-4 mb-8">
+                        {TODAY_COPY.body.map((paragraph, i) => (
+                            <p key={i} className="text-[15px] leading-[1.8]" style={{ color: "var(--text-muted)" }}>
+                                {paragraph}
+                            </p>
+                        ))}
+                    </div>
 
                     {/* Version + platform strip */}
                     <div

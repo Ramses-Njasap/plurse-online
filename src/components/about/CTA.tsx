@@ -1,3 +1,4 @@
+// src/components/about/CTA.tsx
 // AboutCTA.tsx — Zone 6
 // Different from product CTA — "Be part of what's being built"
 // Two paths: download the app + get in touch
@@ -33,7 +34,7 @@ const CTA = () => {
                                 fontFamily: "var(--font-geist-sans)",
                             }}
                         >
-                            Be part of what's
+                            Be part of what&apos;s
                             <br />
                             <span style={{ color: "var(--brand)" }}>being built.</span>
                         </h2>
@@ -41,9 +42,10 @@ const CTA = () => {
                             className="text-[15px] leading-[1.8]"
                             style={{ color: "var(--text-muted)", maxWidth: "420px" }}
                         >
-                            Whether you're a business owner ready to take control,
-                            a partner who sees the vision, or someone who wants to
-                            help build it — Plurse has a place for you.
+                            Whether you&apos;re a business owner ready to take control,
+                            a founder who wants to learn, an investor or partner who sees
+                            the vision, or someone who wants to help build it — Plurse
+                            has a place for you.
                         </p>
                     </div>
 
@@ -89,8 +91,9 @@ const CTA = () => {
                                     Download Plurse
                                 </p>
                                 <p className="text-[13px] leading-[1.6]" style={{ color: "var(--text-muted)" }}>
-                                    Start using the operating system for your business today.
-                                    Available on Windows, macOS and Linux.
+                                    Start with the software today and build the records
+                                    that everything else grows from. Available on
+                                    Windows, macOS and Linux.
                                 </p>
                             </div>
                             <svg
@@ -140,8 +143,9 @@ const CTA = () => {
                                     Get in touch
                                 </p>
                                 <p className="text-[13px] leading-[1.6]" style={{ color: "var(--text-muted)" }}>
-                                    Partner with us, share feedback, or just tell us what
-                                    your business needs. We read everything.
+                                    Partner with us, share feedback, or tell us what your
+                                    business needs next — masterclasses, community,
+                                    assessment. We read everything.
                                 </p>
                             </div>
                             <svg

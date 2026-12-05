@@ -1,3 +1,4 @@
+// src/components/about/Opening.tsx
 // AboutOpening.tsx — Zone 1
 // Full-width centered statement — type-led, no image, generous whitespace
 
@@ -30,10 +31,9 @@ const Opening = () => {
                         fontFamily: "var(--font-geist-sans)",
                     }}
                 >
-                    Building the operating{" "}
+                    Helping African businesses
                     <br className="hidden sm:block" />
-                    system for{" "}
-                    <span style={{ color: "var(--brand)" }}>African business.</span>
+                    <span style={{ color: "var(--brand)" }}> grow beyond where they are.</span>
                 </h1>
 
                 {/* Breathing room — a single clean line */}
@@ -53,13 +53,14 @@ const Opening = () => {
                         fontSize: "clamp(15px, 2vw, 18px)",
                         lineHeight: "1.8",
                         color: "var(--text-muted)",
-                        maxWidth: "580px",
+                        maxWidth: "600px",
                     }}
                 >
-                    Africa has more than 40 million small and medium businesses.
+                    Africa has more than 40 million micro, small and medium businesses.
                     Most of them run on memory, paper and instinct.
                     <br className="hidden sm:block" />
-                    Plurse exists to change that — one business at a time.
+                    Plurse exists to change that — software to run a business,
+                    knowledge to grow it, and a path to opportunity.
                 </p>
             </div>
         </section>

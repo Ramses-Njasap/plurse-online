@@ -1,8 +1,12 @@
+// src/components/about/Mission.tsx
 // AboutMission.tsx — Zone 2
 // What Plurse is and where it's going — editorial split layout
 
 const NAVBAR_H = 68;
 const SECTION_MIN_H = `calc(100vh - ${NAVBAR_H}px)`;
+
+// Replace with a real photo (a founder, a shop, an entrepreneur you interviewed).
+const MISSION_IMAGE = "https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=900&q=85";
 
 
 const Mission = () => {
@@ -25,7 +29,7 @@ const Mission = () => {
                     }}
                 >
                     <img
-                        src="https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=900&q=85"
+                        src={MISSION_IMAGE}
                         alt="African business and technology landscape"
                         className="w-full h-full object-cover"
                     />
@@ -39,8 +43,8 @@ const Mission = () => {
                             className="text-[13px] font-medium leading-[1.6]"
                             style={{ color: "rgba(255,255,255,0.85)", fontFamily: "var(--font-geist-sans)" }}
                         >
-                            "The tools that exist were built for businesses
-                            in Europe or America. That is not most of Africa."
+                            &ldquo;The tools that exist were built for businesses
+                            in Europe or America. That is not most of Africa.&rdquo;
                         </p>
                         <p
                             className="text-[11px] mt-2"
@@ -76,19 +80,22 @@ const Mission = () => {
 
                     <div className="flex flex-col gap-5">
                         <p className="text-[15px] leading-[1.8]" style={{ color: "var(--text-muted)" }}>
-                            Plurse started as a business management tool — inventory, sales,
+                            Plurse started as business software — inventory, sales,
                             cashflow. But the vision has always been larger than that.
                         </p>
                         <p className="text-[15px] leading-[1.8]" style={{ color: "var(--text-muted)" }}>
-                            African businesses don't just need software. They need intelligence —
-                            data and insights about their industry and market.
-                            They need education — practical knowledge from people who have built
-                            real businesses in real conditions.
-                            They need community — a network of operators solving the same problems.
+                            African businesses don&apos;t just need software. They need
+                            intelligence about their markets. They need knowledge from people
+                            who have built real businesses in real conditions. They need a
+                            community of operators solving the same problems.
                         </p>
                         <p className="text-[15px] leading-[1.8]" style={{ color: "var(--text-muted)" }}>
-                            Plurse is building all of that. Not as separate products — as one
-                            interconnected platform. The operating system for African business.
+                            They also need a way to show how well they are doing. Clear
+                            records build credibility, and credibility opens doors — to
+                            growth support and, in time, to investors.
+                        </p>
+                        <p className="text-[15px] leading-[1.8]" style={{ color: "var(--foreground)", fontWeight: 500 }}>
+                            Plurse is building all of that, as one connected platform.
                         </p>
                     </div>
                 </div>

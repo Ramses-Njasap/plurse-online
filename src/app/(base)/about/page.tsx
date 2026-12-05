@@ -3,7 +3,8 @@ import AboutPage from "@/components/about";
 
 export const metadata = {
     title: "About — Plurse",
-    description: "Building the operating system for African business. Software, intelligence, masterclasses and community — all in one platform.",
+    description:
+        "Plurse helps African businesses grow: software to run them, knowledge and community to grow them, and a path to opportunity.",
 };
 
 const Page = () => {

@@ -1,3 +1,4 @@
+// app/src/components/about/Founder.tsx
 // AboutFounder.tsx — Zone 5
 // Personal, direct — founder's note, not a corporate bio
 
