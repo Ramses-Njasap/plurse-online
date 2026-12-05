@@ -1,3 +1,5 @@
+// src/components/home/platform/GalleryModal.tsx
+
 "use client";
 
 import { useEffect, useState, useRef, useCallback } from "react";

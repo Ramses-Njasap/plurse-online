@@ -1,3 +1,5 @@
+// app/(base)/layout.tsx
+
 import Navbar from "@/components/Navbar";
 import GridBackground from "@/components/Background";
 import { ToastProvider } from "@/components/ui";

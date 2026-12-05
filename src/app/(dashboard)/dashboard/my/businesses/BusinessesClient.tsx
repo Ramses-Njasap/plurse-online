@@ -90,6 +90,7 @@ export function BusinessesClient() {
         setMultiSelectMode((m) => !m);
         setSelectedIds(new Set());
     }
+
     function selectOne(id: string) {
         setSelectedIds((prev) => {
             const next = new Set(prev);
@@ -97,6 +98,7 @@ export function BusinessesClient() {
             return next;
         });
     }
+
     function selectAllOnPage() {
         const allOnPage = paginated.map((b) => b.id);
         const allSelected = allOnPage.every((id) => selectedIds.has(id));

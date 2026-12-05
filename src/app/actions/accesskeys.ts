@@ -293,6 +293,8 @@ export type ActionResponse<T> =
 
 /**
  * Creates a real access key in Supabase upon payment success.
+ * These are keys that are not affiliated to no business
+ * The key just sits in the access_keys table and can be used to link to a business later on
  */
 export async function createStandaloneAccessKeyAction(
     params: CreateKeyParams
@@ -329,9 +331,9 @@ export async function createStandaloneAccessKeyAction(
                 key_type: params.key_type,
                 amount: params.amount,
                 deduct_trial_fee: params.deduct_trial_fee,
-                is_active: true,
-                activated_at: new Date().toISOString(),
-                expires_at: expiresAt,
+                is_active: false,
+                activated_at: null,
+                expires_at: null,
                 channel_partner_id: partnerId,
                 from_company: false,
                 is_standalone: true,

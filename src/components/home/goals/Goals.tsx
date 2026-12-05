@@ -1,10 +1,11 @@
+// src/components/home/goals/Goals.tsx
 // index.tsx — parent component
 // Renders SectionHeader + switches between DesktopView and MobileView
 // based on screen size using Tailwind's hidden/block utilities.
 
 import SectionHeader from "./SectionHeader";
-import DesktopView   from "./DesktopView";
-import MobileView    from "./MobileView";
+import DesktopView from "./DesktopView";
+import MobileView from "./MobileView";
 
 export default function Goals() {
   return (

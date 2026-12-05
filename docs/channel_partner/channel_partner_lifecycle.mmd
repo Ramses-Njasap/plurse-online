@@ -1,0 +1,17 @@
+
+flowchart TD
+    A[User creates account] --> B[is_channel_partner = false]
+    B --> C[User purchases partnership]
+    C --> D{Existing channel_partners record?}
+    D -->|No| E[INSERT channel_partners]
+    D -->|Yes| F{Existing subscription expired?}
+    F -->|No| G[Reject purchase]
+    F -->|Yes| H[UPDATE channel_partners]
+    E --> I[INSERT history record]
+    H --> I
+    I --> J[Set is_channel_partner = true]
+    J --> K[Partner privileges active]
+    K --> L[Subscription expires]
+    L --> M[Set is_channel_partner = false]
+    M --> N[History remains unchanged]
+    N --> O[User can renew]
