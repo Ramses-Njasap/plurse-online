@@ -1,6 +1,8 @@
+// AccountTab.tsx  (keep it in the same folder as your current AccountTab, next to ./icons, ./SettingsCard, ./FormField)
+
 "use client";
 
-import { useState, useEffect, useTransition } from "react";
+import { useState, useEffect, useRef, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { IconTrash, IconClock, IconMaximize, IconMinimize, IconClose } from "./icons";
 import SettingsCard from "./SettingsCard";
@@ -17,7 +19,12 @@ import {
 import { formatDate } from "@/app/utils/func";
 
 import { updateAccountPassword } from "@/app/actions/change-password";
-import { checkChannelPartnerStatus, purchaseChannelPartnerAction } from "@/app/actions/channel_partners";
+import {
+    checkChannelPartnerStatus,
+    initiateChannelPartnerPurchaseAction,
+    finalizeChannelPartnerPurchaseAction,
+    failChannelPartnerPurchaseAction,
+} from "@/app/actions/channel_partners";
 import { PaymentModal, type PaymentModalContext } from "@/components/dashboard/my/payment/PaymentModal";
 
 const CHANNEL_PARTNER_AMOUNT = 4000;
@@ -43,6 +50,8 @@ const CHANNEL_PARTNER_MODAL_CONTEXT: PaymentModalContext = {
     successMessage: "Unlocking your dashboard…",
 };
 
+type PartnerNotice = { kind: "error" | "info"; text: string } | null;
+
 export default function AccountTab() {
     const router = useRouter();
     const { data, loading, error, loadData } = useTabCache(fetchAccountTabData, 5 * 60 * 1000);
@@ -54,6 +63,13 @@ export default function AccountTab() {
     // Channel Partner Payment Modal States
     const [showChannelPartnerModal, setShowChannelPartnerModal] = useState(false);
     const [preflightError, setPreflightError] = useState("");
+    const [partnerBusy, setPartnerBusy] = useState(false);
+    const [isPreparing, setIsPreparing] = useState(false);
+    const [partnerNotice, setPartnerNotice] = useState<PartnerNotice>(null);
+
+    // Refs, because the payment callbacks run later and must see the latest values
+    const transactionIdRef = useRef<string | null>(null);
+    const paymentStartedRef = useRef(false);
 
     // Baseline (Last-Saved) States
     const [savedProfile, setSavedProfile] = useState({
@@ -93,7 +109,7 @@ export default function AccountTab() {
         loadData();
     }, [loadData]);
 
-    // Read the lightweight privilege claim immediately on layout mounting pass
+    // Ask the server for the real status (flag + active dates, straight from the DB)
     useEffect(() => {
         async function runCheck() {
             const status = await checkChannelPartnerStatus();
@@ -238,21 +254,138 @@ export default function AccountTab() {
     };
 
     // --- CHANNEL PARTNER PAYMENT FLOW HANDLERS ---
-    async function handleBeforePay() {
-        setPreflightError("");
-        return true;
+
+    /* Activation worked: unlock everything */
+    function finishActivated() {
+        transactionIdRef.current = null;
+        setIsPartner(true);
+        setShowChannelPartnerModal(false);
+        setPartnerNotice(null);
+        loadData();
+        router.refresh();
     }
 
-    async function handleSuccess(transactionId: string) {
-        const result = await purchaseChannelPartnerAction(transactionId);
+    /* Activate a paid transaction and show the real outcome */
+    async function runFinalize(transactionId: string, gatewayReference?: string) {
+        const result = await finalizeChannelPartnerPurchaseAction(transactionId, gatewayReference);
+
         if (result.success) {
-            setIsPartner(true);
-            setShowChannelPartnerModal(false);
-            loadData();
-            router.refresh();
-        } else {
-            setPreflightError(result.message);
+            finishActivated();
+            return;
         }
+
+        // The modal already showed its success screen, so close it and show what really happened.
+        // The payment stays on record, so the next click retries activation without charging again.
+        console.error("[CHANNEL_PARTNER_FINALIZE]", result.message);
+        setShowChannelPartnerModal(false);
+        setPartnerNotice({ kind: "error", text: result.message });
+    }
+
+    /* STEP 1: the user clicks. Eligibility only, nothing is created and no payment screen yet. */
+    async function handleOpenChannelPartner() {
+        if (partnerBusy) return;
+
+        setPartnerBusy(true);
+        setPartnerNotice(null);
+        setPreflightError("");
+        paymentStartedRef.current = false;
+        transactionIdRef.current = null;
+
+        try {
+            const check = await initiateChannelPartnerPurchaseAction(true);
+
+            if (!check.success) {
+                // Never reach the payment screen when the purchase would be refused
+                setPartnerNotice({ kind: "error", text: check.message });
+                return;
+            }
+
+            if (check.paymentClaimed && check.transactionId) {
+                // Paid earlier, activation never finished: finish it for free
+                setPartnerNotice({ kind: "info", text: "We found an earlier payment. Finishing your activation…" });
+                await runFinalize(check.transactionId);
+                return;
+            }
+
+            setShowChannelPartnerModal(true);
+
+        } catch (err) {
+            console.error("[CHANNEL_PARTNER_OPEN]", err);
+            setPartnerNotice({ kind: "error", text: "Something went wrong. You have not been charged. Please try again." });
+        } finally {
+            setPartnerBusy(false);
+        }
+    }
+
+    /* STEP 2: the user presses Pay. Create (or reuse) the Pending transaction BEFORE any money moves. */
+    async function handleBeforePay() {
+        setPreflightError("");
+        setIsPreparing(true);
+
+        try {
+            const res = await initiateChannelPartnerPurchaseAction(false);
+
+            if (!res.success) {
+                setPreflightError(res.message);
+                return false;
+            }
+
+            if (!res.transactionId) {
+                setPreflightError("We could not start your purchase. You have not been charged. Please try again.");
+                return false;
+            }
+
+            if (res.paymentClaimed) {
+                setPreflightError(
+                    "An earlier payment is still waiting to be activated. Close this window and click the button again to finish it without paying."
+                );
+                return false;
+            }
+
+            transactionIdRef.current = res.transactionId;
+            return true;
+
+        } catch (err) {
+            console.error("[CHANNEL_PARTNER_BEFORE_PAY]", err);
+            setPreflightError("We could not start your purchase. You have not been charged. Please try again.");
+            return false;
+
+        } finally {
+            setIsPreparing(false);
+        }
+    }
+
+    /* STEP 3: the payment succeeded. Activate. */
+    async function handleSuccess(gatewayTransactionId: string) {
+        paymentStartedRef.current = true;
+
+        const transactionId = transactionIdRef.current;
+
+        if (!transactionId) {
+            setShowChannelPartnerModal(false);
+            setPartnerNotice({
+                kind: "error",
+                text: "Your payment went through but we lost the purchase reference. Please contact support before paying again.",
+            });
+            return;
+        }
+
+        await runFinalize(transactionId, gatewayTransactionId);
+    }
+
+    /* The modal was closed. If no payment succeeded, the Pending transaction becomes Failed. */
+    function handleClosePaymentModal() {
+        const transactionId = transactionIdRef.current;
+
+        if (transactionId && !paymentStartedRef.current) {
+            void failChannelPartnerPurchaseAction(
+                transactionId,
+                "Payment was cancelled or did not complete."
+            );
+        }
+
+        transactionIdRef.current = null;
+        setShowChannelPartnerModal(false);
     }
 
     return (
@@ -482,6 +615,28 @@ export default function AccountTab() {
                     </button>
                 }
             >
+                {partnerNotice && (
+                    <div
+                        role="alert"
+                        className="mb-3 flex items-start justify-between gap-3 rounded-lg border px-3 py-2 text-[12px] leading-snug"
+                        style={{
+                            borderColor: partnerNotice.kind === "error" ? "#FCA5A5" : "#FDE68A",
+                            background: partnerNotice.kind === "error" ? "#FEF2F2" : "#FFFBEB",
+                            color: partnerNotice.kind === "error" ? "#991B1B" : "#92400E",
+                        }}
+                    >
+                        <span>{partnerNotice.text}</span>
+                        <button
+                            type="button"
+                            onClick={() => setPartnerNotice(null)}
+                            aria-label="Dismiss"
+                            className="shrink-0 font-semibold"
+                        >
+                            ×
+                        </button>
+                    </div>
+                )}
+
                 {isPartner ? (
                     <div
                         className="p-4 rounded-xl border bg-stone-50/50 flex flex-col md:flex-row md:items-center justify-between gap-4"
@@ -499,14 +654,6 @@ export default function AccountTab() {
                             <p className="text-[14px] font-bold text-emerald-600">
                                 {channelPartner?.amount.toLocaleString()} XAF
                             </p>
-                            {/* <button
-                                type="button"
-                                onClick={() => setShowChannelPartnerModal(true)}
-                                className="mt-1 text-[12px] px-3 py-1 text-white rounded-lg font-medium"
-                                style={{ background: "var(--brand)" }}
-                            >
-                                Upgrade Partnership
-                            </button> */}
                         </div>
                     </div>
                 ) : (
@@ -516,11 +663,12 @@ export default function AccountTab() {
                         </p>
                         <button
                             type="button"
-                            onClick={() => setShowChannelPartnerModal(true)}
-                            className="px-4 py-2 text-white rounded-xl text-[13px] font-medium"
+                            onClick={handleOpenChannelPartner}
+                            disabled={partnerBusy}
+                            className="px-4 py-2 text-white rounded-xl text-[13px] font-medium disabled:opacity-60"
                             style={{ background: "var(--brand)" }}
                         >
-                            Become a Channel Partner
+                            {partnerBusy ? "Checking…" : "Become a Channel Partner"}
                         </button>
                     </div>
                 )}
@@ -531,9 +679,10 @@ export default function AccountTab() {
                 <PaymentModal
                     amount={CHANNEL_PARTNER_AMOUNT}
                     onBeforePay={handleBeforePay}
+                    isPreparing={isPreparing}
                     onSuccess={handleSuccess}
                     preflightError={preflightError}
-                    onClose={() => setShowChannelPartnerModal(false)}
+                    onClose={handleClosePaymentModal}
                     context={CHANNEL_PARTNER_MODAL_CONTEXT}
                 />
             )}
