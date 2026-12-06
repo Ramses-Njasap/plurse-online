@@ -42,7 +42,7 @@ function SolutionsDropdown({ onClose, solutionIcons }: { onClose: () => void; so
 
                 <div className="grid p-3" style={{ gridTemplateColumns: "1fr 1fr", gap: "2px", alignContent: "start" }}>
                     {SLIDES.map(slide => (
-                        <Link key={slide.id} href={`/solutions/${slide.id}`} onClick={onClose} className="flex items-start gap-3 p-3 rounded-xl transition-all" style={{ textDecoration: "none" }}>
+                        <Link key={slide.id} href={`/solutions/software/${slide.id}`} onClick={onClose} className="flex items-start gap-3 p-3 rounded-xl transition-all" style={{ textDecoration: "none" }}>
                             <span className="flex items-center justify-center rounded-lg mt-0.5" style={{ width: "28px", height: "28px", flexShrink: 0, background: "rgba(100,116,139,0.08)", color: "var(--text-muted)", border: "1px solid var(--border)" }}>
                                 {solutionIcons[slide.id]}
                             </span>

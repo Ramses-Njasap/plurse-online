@@ -120,7 +120,7 @@ export default function NavbarClient({ loggedIn }: { loggedIn: boolean }) {
                                             </div>
                                             <div className="grid p-3" style={{ gridTemplateColumns: "1fr 1fr", gap: "2px", alignContent: "start" }}>
                                                 {SLIDES.map(slide => (
-                                                    <Link key={slide.id} href={`/solutions/${slide.id}`} onClick={() => setSolutionsOpen(false)} className="flex items-start gap-3 p-3 rounded-xl transition-all hover:bg-[var(--surface-muted)]">
+                                                    <Link key={slide.id} href={`/solutions/software/${slide.id}`} onClick={() => setSolutionsOpen(false)} className="flex items-start gap-3 p-3 rounded-xl transition-all hover:bg-[var(--surface-muted)]">
                                                         <span className="flex items-center justify-center rounded-lg mt-0.5" style={{ width: "28px", height: "28px", flexShrink: 0, background: "rgba(100,116,139,0.08)", color: "var(--text-muted)", border: "1px solid var(--border)" }}>{SOLUTION_ICONS[slide.id]}</span>
                                                         <div className="flex flex-col min-w-0"><span className="text-[13px] font-semibold leading-snug" style={{ color: "var(--foreground)" }}>{slide.tag}</span><span className="text-[11.5px] leading-[1.5] mt-0.5" style={{ color: "var(--text-subtle)", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>{slide.headline}</span></div>
                                                     </Link>
@@ -198,7 +198,7 @@ export default function NavbarClient({ loggedIn }: { loggedIn: boolean }) {
                                 <div style={{ overflow: "hidden" }}>
                                     <div className="flex flex-col pb-2">
                                         {SLIDES.map(slide => (
-                                            <Link key={slide.id} href={`/solutions/${slide.id}`} onClick={() => setMenuOpen(false)} className="flex items-center gap-3 py-3 px-1">
+                                            <Link key={slide.id} href={`/solutions/software/${slide.id}`} onClick={() => setMenuOpen(false)} className="flex items-center gap-3 py-3 px-1">
                                                 <span className="flex items-center justify-center rounded-lg" style={{ width: "28px", height: "28px", flexShrink: 0, background: "var(--brand-light)", color: "var(--brand)", border: "1px solid rgba(59,130,246,0.18)" }}>{SOLUTION_ICONS[slide.id]}</span>
                                                 <div className="flex flex-col">
                                                     <span className="text-[14px] font-semibold" style={{ color: "var(--foreground)" }}>{slide.tag}</span>

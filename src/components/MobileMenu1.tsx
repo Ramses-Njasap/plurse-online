@@ -84,7 +84,7 @@ export function MobileMenu({ loggedIn, navLinks, solutionIcons }: MobileMenuProp
                                         {SLIDES.map((slide) => (
                                             <Link
                                                 key={slide.id}
-                                                href={`/solutions/${slide.id}`}
+                                                href={`/solutions/software/${slide.id}`}
                                                 onClick={closeAllMenus} // Instantly closes overlay on transition selection
                                                 className="flex items-center gap-3 py-3 px-1"
                                                 style={{ textDecoration: "none" }}

@@ -7,7 +7,7 @@
 //  - An item with `comingSoon: true` is non-clickable on its own.
 //  - To launch something: flip `comingSoon` to false and make sure its page exists.
 //
-// NOTE: the five original software pages already exist (/solutions/inventory, cashflow,
+// NOTE: the five original software pages already exist (/solutions/software/inventory, cashflow,
 // sales, customers, team). Every other href below is a placeholder route. Either build the
 // page or keep that item `comingSoon: true` until you do, otherwise visitors will hit a 404.
 
@@ -40,7 +40,7 @@ const slugify = (s: string) =>
     s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 const make = (base: string, labels: string[]): SolutionItem[] =>
-    labels.map(label => ({ label, href: `/solutions/${base}/${slugify(label)}` }));
+    labels.map(label => ({ label, href: `/solutions/software/${base}/${slugify(label)}` }));
 
 export const isItemSoon = (category: SolutionCategory, item: SolutionItem) =>
     Boolean(category.comingSoon || item.comingSoon);
@@ -54,16 +54,16 @@ export const SOLUTION_CATEGORIES: SolutionCategory[] = [
         description:
             "The tools that run your business every day: inventory, cash, sales, customers, team, visibility and more.",
         items: [
-            { label: "Inventory Control", href: "/solutions/inventory" },
-            { label: "Cashflow Clarity", href: "/solutions/cashflow" },
-            { label: "Sales Intelligence", href: "/solutions/sales" },
-            { label: "Customer Relationship Management", href: "/solutions/customers" },
-            { label: "Team & Access Control", href: "/solutions/team" },
-            { label: "Business Visibility", href: "/solutions/visibility", hint: "Google Maps & Business Profile" },
-            { label: "Advertising & Marketing Optimisation", href: "/solutions/marketing" },
-            { label: "Business Analytics", href: "/solutions/analytics" },
-            { label: "Multi-Branch Management", href: "/solutions/multi-branch", comingSoon: true },
-            { label: "Business Automation", href: "/solutions/automation" },
+            { label: "Inventory Control", href: "/solutions/software/inventory" },
+            { label: "Cashflow Clarity", href: "/solutions/software/cashflow" },
+            { label: "Sales Intelligence", href: "/solutions/software/sales" },
+            { label: "Customer Relationship Management", href: "/solutions/software/customers" },
+            { label: "Team & Access Control", href: "/solutions/software/team" },
+            { label: "Business Visibility", href: "/solutions/software/visibility", hint: "Google Maps & Business Profile" },
+            { label: "Advertising & Marketing Optimisation", href: "/solutions/software/marketing" },
+            { label: "Business Analytics", href: "/solutions/software/analytics" },
+            { label: "Multi-Branch Management", href: "/solutions/software/multi-branch", comingSoon: true },
+            { label: "Business Automation", href: "/solutions/software/automation" },
         ],
     },
     {
