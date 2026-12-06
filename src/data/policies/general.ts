@@ -1,0 +1,158 @@
+// src/data/policies/general.ts
+// Terms of Use, Privacy Policy, Cookie Policy.
+
+import type { Policy } from "./types";
+import { clause as c, p, ul } from "./helpers";
+
+export const generalPolicies: Policy[] = [
+    // ───────────────────────────────────────────────────────────────────────────
+    {
+        slug: "terms-of-use",
+        title: "Website and Platform Terms of Use",
+        summary:
+            "The rules for using the Plurse website and online platform, including accounts, permitted use and your responsibilities.",
+        audience: "Everyone",
+        group: "everyone",
+        status: "active",
+        intro:
+            "These Terms govern access to and use of the Plurse website, online platform, account areas and related services. Separate software licence and partner terms apply where relevant.",
+        related: ["privacy", "acceptable-use", "suspension-and-termination", "complaints-and-disputes"],
+        clauses: [
+            c("Acceptance and scope",
+                "By accessing or using a Plurse website or platform service, creating an account, purchasing an Access Key, registering a business, or accepting a separate Plurse agreement, you agree to the terms that apply to that activity. If you do not agree, do not use the relevant service. If a separate agreement conflicts with these general Terms on a specific subject, the specific agreement governs that subject."),
+            c("Eligibility and authority",
+                "You must have legal capacity to enter into the relevant agreement. If you act for a business or another person, you confirm that you are authorised to provide the information and accept terms on that person's or business's behalf. A Channel Partner must not claim to own a business merely because they registered it or administer its Plurse account."),
+            c("Accounts and security",
+                "You must provide accurate, current information and keep it updated. You are responsible for protecting your password, verification codes and account access. Do not share credentials or allow unauthorised access. Tell Plurse promptly at {{supportEmail}} if you suspect your account has been compromised. Plurse may require email verification or other reasonable verification before enabling account functions."),
+            c("Account registration",
+                "The current Channel Partner registration flow uses email registration: the applicant supplies an email address and password, receives a one-time verification code by email, and verifies the email to create the account. Mobile-number verification is not currently offered. The account creation process may change as services evolve."),
+            c("Permitted use",
+                "Use the platform only for lawful business and personal purposes consistent with these Terms and the Acceptable Use Policy. You must not misuse the platform, interfere with its security, misrepresent your authority, upload unlawful content, infringe rights, or attempt to access another user's information."),
+            c("Information and your responsibility",
+                "You are responsible for the accuracy and legality of the business details, product descriptions, prices, customer records and other information you submit. You must have a lawful basis and appropriate authority to enter personal information about customers, employees, managers or other individuals."),
+            c("Third-party services",
+                "Plurse may rely on third-party providers for hosting, email delivery, payment processing, maps, communications, analytics or other functions. Those providers may have their own terms and privacy notices. Plurse is not responsible for independent third-party services, but this does not exclude responsibilities that applicable law places on Plurse."),
+            c("Changes to the platform",
+                "Plurse may improve, modify, add or discontinue features. Where a change materially affects a paid service or an existing contractual right, Plurse will give notice and handle the change in accordance with the applicable licence, subscription terms and mandatory law."),
+            c("No transfer of ownership",
+                "Using the website, platform or software does not transfer ownership of Plurse intellectual property, the software, an Access Key system, a business, or business data to a user or Channel Partner."),
+            c("Suspension and termination",
+                "Plurse may restrict or suspend access for a material breach, suspected fraud, security risk, unlawful use, non-payment, or where required by law. Action will be proportionate where reasonably practicable. The Account Suspension and Termination Policy applies."),
+            c("Disclaimers and liability",
+                "The platform is provided subject to the express commitments in the applicable service agreement and mandatory law. Nothing in these Terms excludes liability that cannot lawfully be excluded, including mandatory consumer rights or liability for fraud or intentional misconduct."),
+            c("Governing law",
+                "These Terms are governed by the laws of Cameroon, subject to mandatory rules that apply to a user in another jurisdiction. How disputes are handled is described in the Complaints, Disputes and Governing Law policy."),
+        ],
+    },
+
+    // ───────────────────────────────────────────────────────────────────────────
+    {
+        slug: "privacy",
+        title: "Privacy and Data Protection Policy",
+        summary:
+            "What personal data Plurse collects, why, who it is shared with, how long it is kept and the rights you have. It also explains how data stored locally by the desktop app is treated.",
+        audience: "Everyone",
+        group: "everyone",
+        status: "active",
+        intro:
+            "This policy explains how Plurse collects, uses, stores, shares and protects personal data in connection with the website, online platform, desktop software, Channel Partner programme and related services.",
+        related: ["cookies", "terms-of-use", "business-registration", "complaints-and-disputes"],
+        draftNote:
+            "Cameroon's Law No. 2024/017 (23 December 2024) is in force and its 18-month compliance period ended on 23 June 2026. Public sources describe a Personal Data Protection Authority, prior formalities or authorisation for some processing, authorisation for some cross-border transfers, and impact assessments for high-risk processing. Ask counsel what applies to Plurse and whether its implementing decree has been adopted.",
+        clauses: [
+            c("Who is responsible",
+                "The controller responsible for the processing described in this policy is {{operatorName}}, operating the Plurse platform, of {{operatorAddress}}, Cameroon. Contact: {{privacyEmail}}.",
+                "Plurse has been described as not yet registered as a company. Insert the person or entity that legally operates Plurse. Do not present Plurse as a registered company unless that is true."),
+            c("People this policy covers",
+                "This policy applies to website visitors, account holders, prospective and active Channel Partners, business owners, business managers, employees whose details are entered into the software, customers of businesses using Plurse, community or training participants, and people who contact Plurse."),
+            c("Information we collect", [
+                p("Depending on the service you use, Plurse may process:"),
+                ul(
+                    "identity and contact details, such as full name, email address and phone number",
+                    "account credentials and verification status",
+                    "business name, business phone, business email, business category, country, city and business location",
+                    "manager details supplied during business registration",
+                    "Channel Partner account, subscription, payment and transaction records",
+                    "Access Key purchase, activation and licence records",
+                    "support messages and complaints",
+                    "website technical information, such as device, browser, log and security data",
+                    "other information you choose to submit",
+                ),
+            ]),
+            c("Data stored locally by the desktop app",
+                "The Plurse desktop application stores operational business records locally on your computer. This includes employee details and images, product and inventory records, sales records and financial or bookkeeping records. In the ordinary operation of the desktop app, these local records are not stored in Plurse's central database. Plurse does not have access to, back up or control those local records unless you separately enable a feature that sends data to Plurse or a connected service.",
+                "Check this against the product and the public site. Some site pages say the software 'syncs when connected' and offers 'real-time stock tracking across every location'. If any synchronisation exists today, this clause is inaccurate and must describe it."),
+            c("Employee information",
+                "Employee details entered into the desktop application are stored locally on the business user's device. The business owner or administrator who decides to enter those details is responsible for giving appropriate notices and having a lawful basis for that processing. If a future online feature synchronises employee data to Plurse servers, Plurse will update this policy and give the required notice before that processing begins."),
+            c("How we use personal data", [
+                p("Plurse may use personal data to:"),
+                ul(
+                    "create and administer accounts and verify email addresses",
+                    "register businesses and managers",
+                    "issue and manage Access Keys",
+                    "administer subscriptions and partner status",
+                    "record payments and calculate commissions",
+                    "provide support and communicate service notices",
+                    "secure the platform and prevent fraud and misuse",
+                    "comply with legal obligations and maintain business records",
+                    "develop or improve services, using information in a lawful and appropriately protected manner",
+                ),
+            ]),
+            c("Lawful bases",
+                "Plurse processes personal data only where a lawful basis applies under Cameroonian law, such as performance of a contract, compliance with a legal obligation, consent where required, or another basis recognised by law. Consent for optional marketing or optional data sharing is specific and separate. It is not bundled into acceptance of the essential service terms.",
+                "Document the lawful basis for each processing activity before publication, and confirm with counsel whether prior formalities or authorisation from the Data Protection Authority apply."),
+            c("Business insights and aggregated information",
+                "Plurse may develop business insights from information generated through its services. Any use of identifiable or business-linked information for analytics, benchmarking, or sharing with other businesses, partners or potential funders will be disclosed and supported by an appropriate lawful basis and safeguards. Where information is genuinely anonymised, so that individuals and businesses cannot reasonably be identified, it may be used for aggregated analysis. Plurse will not describe data as anonymous if it can reasonably be linked back to a person or business."),
+            c("Optional future cloud sharing",
+                "The product direction may include optional sharing or synchronisation of selected business records to support branch coordination, business insights or growth evidence. This is not a blanket permission to upload all local records. Before any such feature is enabled, Plurse will explain what data is transferred, why, who can see it, how long it is kept, how to withdraw optional consent where applicable, and whether the business can keep using offline features without sharing."),
+            c("Who we share data with",
+                "Personal data may be shared with authorised personnel of the Plurse operator, contracted service providers acting on documented instructions, payment providers, email delivery providers, hosting and security providers, professional advisers, competent authorities where legally required, and other recipients disclosed for a particular feature. Plurse does not sell personal data to advertisers. Any other disclosure requires a lawful basis and appropriate safeguards."),
+            c("Channel Partner access",
+                "A Channel Partner may receive access to limited information about businesses associated with that partner where necessary to perform authorised registration, redistribution or support functions. A Channel Partner is not automatically the business owner and must not access unrelated business information or use information for independent marketing or other purposes without authority. When a business removes a Channel Partner, the partner's access to that business ends or is adjusted accordingly."),
+            c("Manager and employee accounts",
+                "When a Channel Partner registers a business and supplies manager details, Plurse may create a manager account and send an account activation or initial password message to the supplied email address. The manager should change the initial password at first login. The business owner or authorised registrant must make sure the manager's details are accurate and that the manager is informed."),
+            c("International transfers",
+                "If Plurse uses hosting or service providers located outside Cameroon, or transfers personal data across borders, it will do so in line with the cross-border transfer requirements of Law No. 2024/017. Current hosting and provider locations: {{hostingLocations}}.",
+                "List every provider and its location. The site code loads Vercel Analytics, and the product stack uses Supabase; also list email and payment providers. Confirm with counsel whether authorisation is needed for each transfer."),
+            c("How long we keep data",
+                "Personal data is kept only as long as reasonably necessary for the stated purpose, contract administration, security, accounting, dispute resolution and legal obligations. Retention periods: {{retentionPeriods}}. Closing an account does not necessarily mean immediate deletion of records that must lawfully be retained. Local desktop records remain on your device unless you delete them or a separate synchronisation service applies."),
+            c("Security",
+                "Plurse applies appropriate technical and organisational measures to protect data against unauthorised access, loss, alteration, disclosure or destruction. No online system or transmission can be guaranteed completely secure. You must also protect your devices, passwords and access credentials."),
+            c("Your rights",
+                "Depending on applicable law, you may have the right to request access, correction, deletion, objection, restriction, portability or withdrawal of consent. Send requests to {{privacyEmail}}. Plurse may need to verify your identity, and may explain when a request cannot be fully granted because of a legal retention duty or another lawful exception."),
+            c("Children",
+                "Plurse's business services are not designed for children. Do not create an account or submit a child's personal data unless the service expressly permits it and all required legal authorisations and safeguards are in place."),
+            c("Incidents and complaints",
+                "Plurse assesses suspected personal-data incidents and takes the notification and remediation steps required by applicable law. You may contact {{privacyEmail}} with a privacy concern, and you may also have the right to complain to the competent Cameroonian authority.",
+                "Check the current status and complaint procedure of the Personal Data Protection Authority before publication."),
+            c("Changes to this policy",
+                "Material changes to this policy will be published with an updated effective date. Where required, Plurse will request consent or give additional notice."),
+        ],
+    },
+
+    // ───────────────────────────────────────────────────────────────────────────
+    {
+        slug: "cookies",
+        title: "Cookie and Similar Technologies Policy",
+        summary:
+            "How the Plurse website uses cookies and similar technologies, and how you can manage your choices.",
+        audience: "Everyone",
+        group: "everyone",
+        status: "active",
+        intro:
+            "This policy applies to cookies, local storage, pixels, SDKs and similar technologies used by the Plurse website or online services.",
+        related: ["privacy", "terms-of-use"],
+        clauses: [
+            c("What these technologies do",
+                "Cookies and similar technologies may remember preferences, maintain sessions, support account security, measure website performance, and support optional analytics or marketing functions."),
+            c("Categories",
+                "Strictly necessary technologies may be used to provide a service you request, maintain secure sessions and prevent abuse. Preference technologies may remember your choices. Analytics and marketing technologies, if used, are used only with the consent or other lawful basis that applicable law requires."),
+            c("What the Plurse website uses",
+                "The list of cookies and similar technologies used on this website, with each one's provider, purpose, type and duration, is available at the end of this policy once finalised.",
+                "No cookie inventory has been supplied. Audit the live site and list each cookie or technology, its provider, purpose, type, duration and whether it sends data to a third party. From the site code: the marketing layout loads Vercel Analytics, and the navbar reads an authentication token from a cookie (strictly necessary). Include both, plus any Supabase, payment or advertising scripts. Do not claim analytics or advertising cookies are used or not used until the audit is done."),
+            c("Managing your choices",
+                "Where consent is required, you can accept, reject or manage non-essential technologies without being forced to accept them to use unrelated core services. Browser settings may also let you block or delete cookies, although some essential functions may then stop working."),
+            c("Contact", "Cookie questions may be sent to {{privacyEmail}}."),
+        ],
+    },
+];
