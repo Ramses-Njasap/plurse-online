@@ -4,7 +4,7 @@
 // Shared across all 5 solution pages — only data changes per page.
 "use client";
 import Link from "next/link";
-import type { SolutionNavItem } from "@/data/solutions/software/data";
+import type { SolutionNavItem } from "@/data/solutions/data";
 
 interface Props {
   prev: SolutionNavItem | null;

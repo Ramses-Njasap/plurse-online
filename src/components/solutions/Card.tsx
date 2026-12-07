@@ -10,7 +10,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import type { SolutionCard as SolutionCardType } from "@/data/solutions/software/data";
+import type { SolutionCard as SolutionCardType } from "@/data/solutions/data";
 
 type Props = {
   card: SolutionCardType;

@@ -6,7 +6,7 @@ import Segments from "./Segments";
 import Credit from "./Credit";
 import Outcomes from "./Outcomes";
 import SolutionNav from "../shared/SolutionNav";
-import { getSolutionNav } from "@/data/solutions/software/data";
+import { getSolutionNav } from "@/data/solutions/data";
 import CTA from "@/components/home/cta/CTA";
 import Footer from "@/components/Footer";
 

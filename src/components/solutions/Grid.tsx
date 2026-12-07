@@ -1,10 +1,11 @@
+// app/components/solutions/Grid.tsx
 // SolutionsGrid.tsx
 // ─────────────────────────────────────────────────────────────────────────────
 // Renders all solution cards in a dynamic magazine layout.
 // Layout pattern is defined in solutions-page-data.ts — no layout code here.
 // Adding a new solution to the data auto-renders it in the correct grid row.
 
-import { SOLUTION_CARDS, getGridRows } from "@/data/solutions/software/data";
+import { SOLUTION_CARDS, getGridRows } from "@/data/solutions/data";
 import SolutionCard from "./Card";
 
 export default function SolutionsGrid() {

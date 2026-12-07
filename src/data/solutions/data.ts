@@ -4,7 +4,7 @@
 // To add a new solution: add to slides.ts AND add a matching entry here.
 // The grid layout adapts automatically — no layout code needs touching.
 
-import { SLIDES } from "../../home/goals";
+import { SLIDES } from "../home/goals";
 
 export type SlideDirection = "left" | "right" | "top" | "bottom";
 

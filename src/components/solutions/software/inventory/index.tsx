@@ -5,7 +5,7 @@ import CategoryTree from "./CategoryTree";
 import Features from "./Features";
 import Outcomes from "./Outcomes";
 import SolutionNav from "@/components/solutions/software/SolutionNav";
-import { getSolutionNav } from "@/data/solutions/software/data";
+import { getSolutionNav } from "@/data/solutions/data";
 import CTA from "@/components/home/cta/CTA";
 import Footer from "@/components/Footer";
 

@@ -1,9 +1,10 @@
+// app/components/solutions/Hero.tsx
 // SolutionsHero.tsx
 // ─────────────────────────────────────────────────────────────────────────────
 // Hero zone for the /solutions overview page.
 // Centered, minimal — lets the grid below do the heavy lifting.
 
-import { SOLUTION_CARDS } from "@/data/solutions/software/data";
+import { SOLUTION_CARDS } from "@/data/solutions/data";
 
 const NAVBAR_H = 68;
 const SECTION_MIN_H = `calc(100vh - ${NAVBAR_H}px)`;
