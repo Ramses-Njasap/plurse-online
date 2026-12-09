@@ -38,7 +38,7 @@ export function ModalShell({
             <div
                 className="fixed inset-0 z-50"
                 style={{ background: "rgba(0,0,0,0.45)" }}
-                // onClick={onClose}
+            // onClick={onClose}
             />
 
             {/* Panel */}
@@ -135,11 +135,51 @@ export function Field({ label, hint, children }: { label: string; hint?: string;
 }
 
 /* ── Text input ── */
+// export function TextInput({
+//     value, onChange, placeholder, disabled = false, type = "text", readOnly = false,
+// }: {
+//     value: string;
+//     onChange?: (v: string) => void;
+//     placeholder?: string;
+//     disabled?: boolean;
+//     readOnly?: boolean;
+//     type?: string;
+// }) {
+//     return (
+//         <input
+//             type={type}
+//             value={value}
+//             onChange={(e) => onChange?.(e.target.value)}
+//             placeholder={placeholder}
+//             disabled={disabled}
+//             readOnly={readOnly}
+//             className="h-[42px] w-full rounded-lg border px-3 text-[13px] transition-colors focus:outline-none disabled:opacity-50"
+//             style={{
+//                 borderColor: "var(--border)",
+//                 background: readOnly || disabled ? "var(--surface-muted)" : "white",
+//                 color: "var(--foreground)",
+//                 cursor: readOnly ? "default" : "text",
+//             }}
+//             onFocus={(e) => { if (!readOnly && !disabled) e.currentTarget.style.borderColor = "var(--brand)"; }}
+//             onBlur={(e) => { e.currentTarget.style.borderColor = "var(--border)"; }}
+//         />
+//     );
+// }
+
+
+/* ── Text input ── */
 export function TextInput({
-    value, onChange, placeholder, disabled = false, type = "text", readOnly = false,
+    value,
+    onChange,
+    onBlur,
+    placeholder,
+    disabled = false,
+    type = "text",
+    readOnly = false,
 }: {
     value: string;
     onChange?: (v: string) => void;
+    onBlur?: () => void;
     placeholder?: string;
     disabled?: boolean;
     readOnly?: boolean;
@@ -160,11 +200,22 @@ export function TextInput({
                 color: "var(--foreground)",
                 cursor: readOnly ? "default" : "text",
             }}
-            onFocus={(e) => { if (!readOnly && !disabled) e.currentTarget.style.borderColor = "var(--brand)"; }}
-            onBlur={(e) => { e.currentTarget.style.borderColor = "var(--border)"; }}
+            onFocus={(e) => {
+                if (!readOnly && !disabled) {
+                    e.currentTarget.style.borderColor = "var(--brand)";
+                }
+            }}
+            onBlur={(e) => {
+                // Preserve the existing border behaviour.
+                e.currentTarget.style.borderColor = "var(--border)";
+
+                // Execute the callback supplied by the parent.
+                onBlur?.();
+            }}
         />
     );
 }
+
 
 /* ── Toggle ── */
 export function Toggle({

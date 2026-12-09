@@ -1,18 +1,5 @@
 "use client";
 
-/* ─────────────────────────────────────────────────────────────────
-   <NewKeyModal />
-   Phase router — single persistent shell, no stacked modals.
-
-   Phase order:
-     key-form
-       → user clicks "Create" or "Create & Link"
-       → payment (PaymentModal overlays)
-       → on payment success → createStandaloneAccessKeyAction()
-       → "Create"      → done
-       → "Create & Link" → link-method → search-business | create-business
-   ───────────────────────────────────────────────────────────────── */
-
 import { useState } from "react";
 import { createStandaloneAccessKeyAction } from "@/app/actions/accesskeys";
 import { ModalShell } from "./ModalPrimitives";
@@ -21,7 +8,7 @@ import { LinkMethod } from "../phases/LinkMethod";
 import { SearchBusiness } from "../phases/SearchBusiness";
 import { PaymentModal } from "../../payment/PaymentModal";
 import { BusinessWizard } from "../../business-wizard/index";
-import type { AccessKey, Business } from "@/types/users.types";
+import type { AccessKey } from "@/types/users.types";
 
 type Phase =
     | "key-form"
@@ -46,10 +33,6 @@ const STUB_KEY: AccessKey = {
 interface NewKeyModalProps {
     onClose: () => void;
     onKeyCreated: (payload: any) => Promise<void> | void;
-    /**
-     * When true, hides "Create & link to a business" button.
-     * Used on the marketing/download page where no business context exists.
-     */
     standalone?: boolean;
 }
 
@@ -59,7 +42,11 @@ const PHASE_META: Partial<Record<Phase, { title: string; subtitle?: string }>> =
     "search-business": { title: "Find existing business", subtitle: "Search by ID or name." },
 };
 
-export function NewKeyModal({ onClose, onKeyCreated, standalone = false }: NewKeyModalProps) {
+export function NewKeyModal({
+    onClose,
+    onKeyCreated,
+    standalone = false,
+}: NewKeyModalProps) {
     const [phase, setPhase] = useState<Phase>("key-form");
     const [pendingValues, setPendingValues] = useState<KeyFormValues | null>(null);
     const [pendingMode, setPendingMode] = useState<"create" | "link" | null>(null);
@@ -105,7 +92,6 @@ export function NewKeyModal({ onClose, onKeyCreated, standalone = false }: NewKe
                 await onKeyCreated(key);
                 if (!standalone) onClose();
             } else {
-
                 if (standalone) {
                     onKeyCreated(null);
                     if (!standalone) onClose();
@@ -113,24 +99,20 @@ export function NewKeyModal({ onClose, onKeyCreated, standalone = false }: NewKe
                     setPhase("link-method");
                 }
             }
-
         } finally {
             setCreating(false);
         }
     }
 
     function handleBusinessLinked(wizardPayload: any) {
-
         if (phase === "create-business") {
-            // if (!createdKey) return;
             if (!pendingValues) return;
-            // Cleaning up the payload to include only the necessary fields for the onKeyCreated callback
             const keyPayload: AccessKeyPayload = {
                 key_code: pendingValues.key_code,
                 key_type: pendingValues.key_type,
                 amount: pendingValues.amount,
                 deduct_trial_fee: pendingValues.deduct_trial_fee,
-            }
+            };
 
             if (!wizardPayload || !keyPayload) return false;
 
@@ -156,10 +138,9 @@ export function NewKeyModal({ onClose, onKeyCreated, standalone = false }: NewKe
                 deduct_trial_fee: Boolean(keyPayload.deduct_trial_fee),
                 isSelfOwned: isSelfOwned,
                 businessId: String(wizardPayload.business?.id || null),
-                isExistingBusiness: false, // Since this is a new business creation flow, we can set this to false
+                isExistingBusiness: false,
             };
 
-            // Fallback for full name mapping of self-profile if present
             if (isSelfOwned && wizardPayload.profile?.full_name) {
                 cleanPayload.managerFullName = wizardPayload.profile.full_name;
             }
@@ -182,7 +163,7 @@ export function NewKeyModal({ onClose, onKeyCreated, standalone = false }: NewKe
                 deduct_trial_fee: Boolean(keyPayload.deduct_trial_fee),
                 isSelfOwned: false,
                 businessId: String(wizardPayload?.id || null),
-                isExistingBusiness: true
+                isExistingBusiness: true,
             };
 
             onKeyCreated(cleanPayload);

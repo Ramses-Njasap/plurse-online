@@ -1,3 +1,5 @@
+// app/src/components/download/platform-options/ActivationModal.tsx
+
 "use client";
 
 // ActivationModal.tsx

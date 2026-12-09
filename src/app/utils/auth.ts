@@ -21,7 +21,6 @@ export type UserSessionPayload = {
  * Encrypts user metadata into a secure cookie upon successful OTP verification.
  */
 export async function createPersistentSession(user: UserSessionPayload) {
-    console.log("Creating persistent session for user:", user);
     const token = await new SignJWT({ ...user })
         .setProtectedHeader({ alg: "HS256" })
         .setIssuedAt()
